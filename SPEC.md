@@ -1,0 +1,26 @@
+# Tribunal AI specification
+
+## Intent
+
+Help a reader weigh a difficult moral and political judgment using distinct, inspectable interpretations of the same record. The user decides whether Jon Snow was justified in killing Daenerys Targaryen. The project tests both the working panel and the engineering record used to produce it.
+
+The [course program](https://theagentic.work/program), [submission rules](https://theagentic.work/projects), [Session 4 deck](https://theagentic.work/files/19), and [official case pack](https://theagentic.work/files/18) govern the project. Relevant examples include [interface design](https://theagentic.work/study/8) and [agent economics](https://theagentic.work/study/9).
+
+## Acceptance criteria
+
+| ID | Requirement and acceptance check |
+| --- | --- |
+| T1 | A user submits a structured charge sheet. The fixed assignment case TRB-JS-001 opens with the official record, question, agreed facts, and open questions. The user can preview and submit it. Invalid or altered case payloads are rejected by the server. |
+| T2 | Four separately prompted advocates run on the same case with their official roles and constraints. Jon Snow and Tyrion Lannister defend. Daenerys Targaryen and Grey Worm prosecute. Each returns a one-sentence position, exactly three cited factual points, the strongest opposing point and a response, a material doubt, and a closing of at most 120 words. |
+| T3 | Three separate judges run only after all advocates pass validation. Each gets the same charge sheet, all four validated arguments, and only its own profile. Duty and Right uses Kant, Harm and Liberty uses Mill, and Power and Responsibility uses Arendt. Each returns JUSTIFIED or NOT JUSTIFIED in its verdict field, a main principle, at least two cited reasons, the strongest objection and a response, and the assumption whose reversal could flip the ruling. |
+| T4 | Ground arguments in the official facts with stable IDs. Use the HBO series through S8E6 as the source boundary, judge only from what Jon could reasonably know then, and label predictions and hypothetical alternatives. No outside evidence or modern criminal law. Only use the supplied fact catalog for cited claims in this implementation. The map links each cited point and reason to the record; a reader can inspect the cited facts. Citation matching alone cannot establish entailment. |
+| T5 | Show the three verdicts and reasons independently side by side at wide widths and in reading order on narrow widths. The protocol contains no summary judgment, recommendation, tally, or majority. A run with any failed provider call, refusal, timeout, or invalid role output produces an explicit failure with no panel verdicts. |
+| T6 | Validate input and provider output locally. Assert field types, counts, required fields, citation membership, and length limits. Treat evidence and model output as data, give models no tools, keep role calls stateless, and render text safely. Check independence with an injected provider that captures all seven requests. |
+| T7 | Capture requested and reported model, elapsed time, prompt and completion tokens, estimated USD cost, and status for each attempted call. Show run duration, totals and per-call rows. Unknown usage must remain unknown, with partial totals identified. Budget is separate from the verdicts. |
+| T8 | A public GitHub repository has the six initial docs, reproducible local run instructions, tests, and a linked audit trail. The app is deployed publicly and the README records the deployment URL and how to exercise the live workflow. |
+
+Checkpoint due 22 Dec 2026 at 12:00 IST. Final due 24 Dec 2026 at 23:59 IST. The portal already marked the checkpoint passed during source review. Use actual commit dates and document the public check's two-week threshold if applicable.
+
+## Scope boundaries
+
+Single official case. No account system, arbitrary uploads, persistent user data, legal judgments, verdict aggregation, or autonomous actions. Hosting should allow a live seven-call run without storing private API credentials in the repository. Fixture-based verification is separate from production deliberation.

@@ -1,0 +1,17 @@
+# Design
+
+## Architecture
+
+Use Node.js 22+ with native fetch and node:test. Serve a static HTML/CSS/ES module UI with a single same-origin JSON endpoint. Keep the core orchestrator independent of HTTP and inject a provider for deterministic tests. Deploy the public static files and Node function together on Vercel if an authorized account is available. Use OpenRouter with schema-compatible models and centrally record call metadata. Start with one model in separate role calls, with environment-controlled advocate and judge model overrides. Derive estimated cost from provider usage when available, with a documented estimate or unavailable value otherwise.
+
+Browser holds run results in memory. A single fixed evidence catalog is the source for the charge sheet, role input, validation and evidence links. Published prompts faithfully encode the course profiles. Public repository assets contain only the project data needed for the app. Use a run-local, user-provided OpenRouter key for the public app. The key stays in memory for the request, is transmitted over HTTPS, sent only to OpenRouter, and is excluded from logs, storage and responses. A local environment key may be supported solely for local verification. Keep request size, per-call timeout, output and concurrency bounded. Stop before judges if an advocate fails. If a stage starts several requests, collect every attempted call's metadata even on failure.
+
+## User flow and hierarchy
+
+A compact masthead names Tribunal AI. The official case question is the focal point. Show the fixed record, evidence references, and run controls. On submission show a working state, disable duplicate clicks and announce progress. On failure show the failure and a retry action. On success move focus to the independent rulings. Each ruling shows the role and principle, verdict, reasons, objection and deciding doubt. Show the supporting arguments, a fact-to-claim map, and a separate run budget below. A fact link navigates to its fact; each fact shows which advocate and judge claims cite it. Link targets and focus must work by keyboard. Empty and unknown telemetry get plain text.
+
+Use a warm paper canvas, dark ink, restrained plum or oxblood accents, fine rules and a compact serif/sans hierarchy. Use readable line lengths and equal visual weight for the judges. Use responsive grids, clear focus and sufficient contrast. Avoid animations and decorative images.
+
+## Verification
+
+Run node:test through the normal API/core boundaries. Capture and inspect requests for isolation and order. Exercise invalid citations and malformed outputs, failure propagation, unknown telemetry, browser rendering, narrow layout and evidence navigation. Run the live workflow with an authorized key when available and inspect actual evidence relevance without changing the judges' outputs. Record exact checks and observed outcomes in the audit.
