@@ -15,3 +15,8 @@
 - A pre-run commit records the retry with a local Ollama model. The source case and role mapping are prepared separately on this machine.
 - The first local run reached Ollama but failed with a context-length error before edits. The retry uses a loopback-only Ollama instance with a larger context and cloud disabled.
 - The expanded-context run reached local inference but repeatedly attempted blocked shell searches. It was stopped before changes. The next turn narrows the task to one module with the contract supplied inline.
+
+## Course data
+
+- Prepared the production input locally from the official charge sheet and role profiles. The case maps the eight agreed facts to stable IDs and includes all six open questions. A Node assertion check passed for those counts, fact ID uniqueness, and the four advocate and three judge identities.
+- The published project data paraphrases the official profiles and record. The original attachments stay outside the repository and outside the coding model context.
