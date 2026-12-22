@@ -15,3 +15,5 @@ Use a warm paper canvas, dark ink, restrained plum or oxblood accents, fine rule
 ## Verification
 
 Run node:test through the normal API/core boundaries. Capture and inspect requests for isolation and order. Exercise invalid citations and malformed outputs, failure propagation, unknown telemetry, browser rendering, narrow layout and evidence navigation. Run the live workflow with an authorized key when available and inspect actual evidence relevance without changing the judges' outputs. Record exact checks and observed outcomes in the audit.
+
+The application has a single case route and a run action on the same screen. Evidence claims use stable IDs derived from the role and field position. The map can link back to a claim inside an advocate disclosure. The interface renders every model-generated string as text.
