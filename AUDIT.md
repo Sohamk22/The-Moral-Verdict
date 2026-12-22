@@ -25,3 +25,4 @@
 - Granite generated a syntactically valid module. Review rejected it because it omitted the injected provider, introduced placeholder rulings and failed the role-array contract. It never entered the project repository. The retry specifies the exact call and stage algorithm.
 - The no-reasoning Qwen API draft used a nonexistent dependency, attempted to log credential data, and did not enforce canonical input. It was rejected before execution. Its engine draft mixed TypeScript into the ESM file, used synthetic roles in the production path, and failed `node --check`. Neither draft entered Git.
 - GitHub CLI's device authorization expired. No public repository was created. An existing Vercel account was confirmed without deploying any draft.
+- The no-reasoning UI draft combined files into one HTML document and interpolated model text with `innerHTML`. It was rejected. The next local iteration uses a coding-specialized model and narrower file-level contracts.
