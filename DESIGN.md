@@ -21,3 +21,5 @@ The application has a single case route and a run action on the same screen. Evi
 Static files use an explicit allowlist in local development. The deployment serves the public directory and routes the separate run function to the same HTTP handling code.
 
 On rerun, clear the previous results when the new submission starts. Restore the run control after a failure and surface any usage records already captured.
+
+The HTTP boundary validates the body size, content type and canonical case before it creates the provider. Outbound requests use a fixed endpoint with redirects disabled. The handler returns a generic error and preserves the panel's per-call metadata when a stage fails.
