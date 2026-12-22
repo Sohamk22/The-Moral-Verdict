@@ -19,3 +19,5 @@ Run node:test through the normal API/core boundaries. Capture and inspect reques
 The application has a single case route and a run action on the same screen. Evidence claims use stable IDs derived from the role and field position. The map can link back to a claim inside an advocate disclosure. The interface renders every model-generated string as text.
 
 Static files use an explicit allowlist in local development. The deployment serves the public directory and routes the separate run function to the same HTTP handling code.
+
+On rerun, clear the previous results when the new submission starts. Restore the run control after a failure and surface any usage records already captured.
