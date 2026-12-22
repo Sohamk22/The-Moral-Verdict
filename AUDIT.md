@@ -27,3 +27,8 @@
 - GitHub CLI's device authorization expired. No public repository was created. An existing Vercel account was confirmed without deploying any draft.
 - The no-reasoning UI draft combined files into one HTML document and interpolated model text with `innerHTML`. It was rejected. The next local iteration uses a coding-specialized model and narrower file-level contracts.
 - The local server draft also failed `node --check`. It was excluded. Provider payload and HTTP parsing are now separate, small OpenCode tasks so each can be tested in isolation.
+
+## User-requested stop
+
+- The active OpenCode turns and the project-specific inference processes were stopped on request. Scratch logs and generated drafts remain in the workspace's work directory. The local Git repository contains only the reviewed material and configuration.
+- The final model turns were interrupted before runtime verification. No completed app test, GitHub publication, or Vercel deployment is claimed.
