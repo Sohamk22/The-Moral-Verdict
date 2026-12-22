@@ -14,3 +14,4 @@
 - A separate checkout contained only a newly written generic specification and synthetic data requirements. Its first OpenCode session began after the initial documentation commit and returned a free-usage-limit error before any code changes.
 - A pre-run commit records the retry with a local Ollama model. The source case and role mapping are prepared separately on this machine.
 - The first local run reached Ollama but failed with a context-length error before edits. The retry uses a loopback-only Ollama instance with a larger context and cloud disabled.
+- The expanded-context run reached local inference but repeatedly attempted blocked shell searches. It was stopped before changes. The next turn narrows the task to one module with the contract supplied inline.
