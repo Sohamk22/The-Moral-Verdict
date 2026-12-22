@@ -22,3 +22,4 @@
 - The published project data paraphrases the official profiles and record. The original attachments stay outside the repository and outside the coding model context.
 - The narrow Qwen generation turn reached its allowed output length and produced no source text. Queued turns with that model were stopped. The same source-free contracts now run locally on a model without a reasoning-output mode.
 - The API increment is scoped to input validation, the bounded provider adapter and shared HTTP response mapping. The retry uses Qwen through a localhost adapter that sets the model's supported no-reasoning parameter. The adapter records no request bodies.
+- Granite generated a syntactically valid module. Review rejected it because it omitted the injected provider, introduced placeholder rulings and failed the role-array contract. It never entered the project repository. The retry specifies the exact call and stage algorithm.
