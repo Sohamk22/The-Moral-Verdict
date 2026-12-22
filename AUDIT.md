@@ -21,3 +21,4 @@
 - Prepared the production input locally from the official charge sheet and role profiles. The case maps the eight agreed facts to stable IDs and includes all six open questions. A Node assertion check passed for those counts, fact ID uniqueness, and the four advocate and three judge identities.
 - The published project data paraphrases the official profiles and record. The original attachments stay outside the repository and outside the coding model context.
 - The narrow Qwen generation turn reached its allowed output length and produced no source text. Queued turns with that model were stopped. The same source-free contracts now run locally on a model without a reasoning-output mode.
+- The API increment is scoped to input validation, the bounded provider adapter and shared HTTP response mapping. The retry uses Qwen through a localhost adapter that sets the model's supported no-reasoning parameter. The adapter records no request bodies.
