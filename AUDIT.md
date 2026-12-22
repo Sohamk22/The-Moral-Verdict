@@ -7,3 +7,9 @@
 - [DESIGN.md](DESIGN.md) records the choice of a static interface, thin Node server, OpenRouter and a per-run user key for public hosting. A controlled-input single-case workflow keeps the evidence boundary inspectable.
 - Context starts with [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md). The initial commit precedes any implementation run.
 - Source checks completed. Implementation, tests and deployment have yet to run.
+
+## OpenCode setup
+
+- OpenCode 1.19.6 was installed in the workspace. Automatic review denied the initial attempted invocation that would have attached private course material to a hosted model. That invocation never started.
+- A separate checkout contained only a newly written generic specification and synthetic data requirements. Its first OpenCode session began after the initial documentation commit and returned a free-usage-limit error before any code changes.
+- A pre-run commit records the retry with a local Ollama model. The source case and role mapping are prepared separately on this machine.
