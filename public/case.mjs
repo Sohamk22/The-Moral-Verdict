@@ -1,7 +1,7 @@
 export const CASE = {
   id: 'TRB-JS-001',
   title: 'The killing of Daenerys Targaryen',
-  question: 'Was Jon Snow justified in killing Daenerys Targaryen?',
+  question: 'Was Jon Snow justified in killing Daenerys Targaryen on purpose?',
   source: 'Game of Thrones, HBO, through Season 8, Episode 6, “The Iron Throne”.',
   record: [
     { label: 'Defendant', text: 'Jon Snow (Aegon Targaryen)' },
@@ -12,7 +12,7 @@ export const CASE = {
   ],
   facts: [
     { id: 'F01', title: 'Claim and military command', text: 'Daenerys claimed the Iron Throne and commanded Drogon, the Unsullied, and the Dothraki.' },
-    { id: 'F02', title: 'Attack after surrender', text: 'After the city’s defenses fell and bells signaled surrender, Daenerys continued attacking with Drogon, killing many soldiers and civilians.' },
+    { id: 'F02', title: 'Attack after surrender', text: 'After the city’s defenses fell and bells signaled surrender, Daenerys continued attacking with Drogon, killing huge numbers of soldiers and civilians.' },
     { id: 'F03', title: 'What Jon witnessed', text: 'Jon saw the city’s destruction and deaths. He also saw Grey Worm execute surrendered Lannister soldiers under Daenerys’s authority.' },
     { id: 'F04', title: 'Plans after the battle', text: 'Daenerys publicly called the conquest a liberation and said she intended to free lands beyond King’s Landing in the same way.' },
     { id: 'F05', title: 'Warning and refusal', text: 'Tyrion warned Jon that Daenerys endangered others, including Jon’s sisters. Jon asked her to spare Tyrion and show mercy to opponents. He understood her to refuse.' },
