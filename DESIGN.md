@@ -23,3 +23,5 @@ Static files use an explicit allowlist in local development. The deployment serv
 On rerun, clear the previous results when the new submission starts. Restore the run control after a failure and surface any usage records already captured.
 
 The HTTP boundary validates the body size, content type and canonical case before it creates the provider. Outbound requests use a fixed endpoint with redirects disabled. The handler returns a generic error and preserves the panel's per-call metadata when a stage fails.
+
+The initial interface shows the charge sheet, submit control and persistent run ID when returned. The protocol appears only after successful verification of all roles. The application access code is optional in local development and required for live Vercel runs. The code is kept in the current page and sent in a dedicated request header.
