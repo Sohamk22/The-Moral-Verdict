@@ -38,3 +38,4 @@
 - Rechecked the original asset pack and Session 4 definition of done. The existing charge-sheet and seven role entries preserve the case identity, evidence boundary, role split and philosophical frameworks. The expected output fields and isolation are specified in T1–T6.
 - Updated the specification and design for server-side OpenRouter credentials, explicit mocks, a bounded run budget, and durable run records. The first implementation increment is the role engine and validation. Check it with a captured mock before adding transport, persistence or the interface.
 - Use the workspace-local Qwen2.5-Coder model through OpenCode with generic contracts. The model's earlier turn was interrupted and had no verified result.
+- The first resumed engine draft passed syntax checking but failed both fixture tests. It referenced an out-of-scope provider and started judges too early. It was excluded. The next turn isolates sequencing from validation.
