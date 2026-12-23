@@ -56,3 +56,24 @@ test('fails closed for unknown evidence and an invalid verdict', async () => {
     assert.equal(bad.calls.length, stage === 'advocate' ? 4 : 7)
   }
 })
+
+test('rejects missing fields, wrong argument counts, and positions or closings over their limits', async () => {
+  const invalid = [
+    { ...advocate, extra: true },
+    { ...advocate, points: advocate.points.slice(1) },
+    { ...advocate, position: 'One sentence. Another sentence.' },
+    { ...advocate, closing: 'word '.repeat(121) }
+  ]
+  for (const value of invalid) {
+    const calls = []
+    const result = await runPanel({ ...options, complete: async request => {
+      calls.push(request.stage)
+      return { value }
+    } })
+    assert.deepEqual(calls, Array(4).fill('advocate'))
+    assert.equal(result.stage, 'advocate')
+    assert.equal(result.budget.calls.length, 4)
+    assert.ok(result.budget.calls.every(call => call.promptTokens === null))
+    assert.equal(result.judges, undefined)
+  }
+})
