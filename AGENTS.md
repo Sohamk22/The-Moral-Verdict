@@ -7,3 +7,5 @@ The coordinator commits the request before every OpenCode invocation, reviews it
 Runtime credentials stay server-side. Apply bounded requests and record runs durably. Only explicit test configuration may use a mocked provider.
 
 Validation is a separate pure boundary. Check exact role fields, point counts, text and citation constraints before any model value enters the next stage or a saved protocol.
+
+Local development serves only the explicit public assets over loopback and uses the same run handler as Vercel. Keep mock data in the test directory.
