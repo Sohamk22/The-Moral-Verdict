@@ -4,7 +4,7 @@ Tribunal AI gives four advocates the same case record and asks three judges to r
 
 ## Saved project status
 
-Work stopped at the user’s request. This checkout contains the specifications, audit, official case and role data, and deployment configuration. The generated runtime drafts did not pass review. The app is not runnable, published, or deployed. See the audit for the checks performed and why the drafts were excluded.
+Development resumed from commit `2882e2c`. This checkout contains the specifications, audit, official case and role data, and deployment configuration. Earlier runtime drafts were excluded after review. The app is not runnable, published, or deployed. See the audit for the checks performed and why the drafts were excluded.
 
 ## Engineering record
 

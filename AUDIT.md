@@ -32,3 +32,9 @@
 
 - The active OpenCode turns and the project-specific inference processes were stopped on request. Scratch logs and generated drafts remain in the workspace's work directory. The local Git repository contains only the reviewed material and configuration.
 - The final model turns were interrupted before runtime verification. No completed app test, GitHub publication, or Vercel deployment is claimed.
+
+## Resume from 2882e2c
+
+- Rechecked the original asset pack and Session 4 definition of done. The existing charge-sheet and seven role entries preserve the case identity, evidence boundary, role split and philosophical frameworks. The expected output fields and isolation are specified in T1–T6.
+- Updated the specification and design for server-side OpenRouter credentials, explicit mocks, a bounded run budget, and durable run records. The first implementation increment is the role engine and validation. Check it with a captured mock before adding transport, persistence or the interface.
+- Use the workspace-local Qwen2.5-Coder model through OpenCode with generic contracts. The model's earlier turn was interrupted and had no verified result.
