@@ -1,4 +1,5 @@
 import { CASE } from './case.mjs'
+import { renderEvidence } from './evidence.mjs'
 
 const byId = id => document.getElementById(id)
 const show = (tag, value) => {
@@ -23,10 +24,12 @@ for (const { id, title, text } of CASE.facts) {
 }
 for (const { label, text } of CASE.openQuestions) byId('questions').append(show('li', `${label} — ${text}`))
 
-function claims(items) {
+function claims(role, kind) {
   const list = show('ol')
-  for (const { text, factIds } of items) {
+  for (const [index, { text, factIds }] of role[kind].entries()) {
     const line = show('li', text)
+    line.id = `claim-${role.id}-${kind}-${index}`
+    line.tabIndex = -1
     for (const id of factIds) {
       const link = show('a', id)
       link.href = `#fact-${id}`
@@ -49,14 +52,14 @@ function renderProtocol(result) {
   for (const judge of result.judges) {
     const card = show('article')
     card.append(show('h3', judge.name), show('p', judge.lens), show('h4', judge.verdict),
-      field('Main principle', judge.principle), claims(judge.reasons), ...reasoning(judge, 'What could flip it'))
+      field('Main principle', judge.principle), claims(judge, 'reasons'), ...reasoning(judge, 'What could flip it'))
     byId('rulings').append(card)
   }
   byId('arguments').append(show('h3', 'Advocate arguments'))
   for (const advocate of result.advocates) {
     const details = show('details')
     details.append(show('summary', `${advocate.name} · ${advocate.lens}`),
-      field('Position', advocate.position), claims(advocate.points),
+      field('Position', advocate.position), claims(advocate, 'points'),
       ...reasoning(advocate, 'Material doubt'), field('Closing', advocate.closing))
     byId('arguments').append(details)
   }
@@ -65,7 +68,19 @@ function renderProtocol(result) {
 function renderBudget(budget) {
   if (!budget) return
   const container = byId('budget')
-  container.append(show('h3', 'Run usage'), show('p', `Elapsed ${budget.elapsedMs} ms`))
+  const total = (key, format = String) => {
+    const known = budget.calls.map(call => call[key]).filter(value => typeof value === 'number')
+    if (!known.length) return 'Unavailable'
+    const sum = format(known.reduce((subtotal, value) => subtotal + value, 0))
+    return known.length < budget.calls.length ? `${sum} (partial)` : sum
+  }
+  container.append(
+    show('h3', 'Run usage'),
+    field('Elapsed', `${budget.elapsedMs} ms`),
+    field('Input tokens', total('promptTokens')),
+    field('Output tokens', total('completionTokens')),
+    field('Reported USD', total('costUsd', value => value.toFixed(6)))
+  )
   const table = show('table')
   const headings = table.createTHead().insertRow()
   for (const title of ['Role', 'Model', 'Status', 'Latency', 'Input tokens', 'Output tokens', 'USD']) {
@@ -103,7 +118,7 @@ byId('run-form').addEventListener('submit', async event => {
   const results = byId('results')
   status.textContent = 'Deliberating…'
   results.hidden = true
-  for (const id of ['rulings', 'arguments', 'budget']) byId(id).replaceChildren()
+  for (const id of ['rulings', 'arguments', 'evidence', 'budget']) byId(id).replaceChildren()
   try {
     const headers = { 'Content-Type': 'application/json' }
     const token = byId('token').value
@@ -118,6 +133,7 @@ byId('run-form').addEventListener('submit', async event => {
       return
     }
     renderProtocol(result)
+    renderEvidence(byId('evidence'), CASE.facts, result)
     renderBudget(result.budget)
     results.hidden = false
     status.textContent = 'The panel completed.' + id
