@@ -97,3 +97,22 @@ test('stream transport joins split chunks and preserves explicit HTTP failures',
     fetchImpl: async () => Response.json({ ok: false, stage: 'configuration' }, { status: 503 }) }),
   { ok: false, stage: 'configuration' })
 })
+
+test('a recorded hearing is served without a key or model calls', async () => {
+  const response = {
+    writeHead(status) { this.status = status },
+    end(text) { this.body = JSON.parse(text) }
+  }
+  const record = {
+    id: '1c175dfc-23d3-4526-91ac-728353742d7b',
+    mode: 'multi', finishedAt: '2026-12-24T09:00:00.000Z', result: { ok: true, advocates: [], judges: [] }
+  }
+  await handleRun({ method: 'GET', url: '/api/run?mode=multi' }, response, {
+    env: {},
+    fetchImpl() { assert.fail('Replay must not invoke the provider') },
+    store: { async replay(mode) { assert.equal(mode, 'multi'); return record } }
+  })
+  assert.equal(response.status, 200)
+  assert.equal(response.body.recordedAt, record.finishedAt)
+  assert.equal(response.body.id, record.id)
+})
