@@ -118,7 +118,7 @@ export async function handleRun(req, res, { env = process.env, fetchImpl, store 
   const emit = event => {
     if (streaming && !res.destroyed && !res.writableEnded) res.write(JSON.stringify(event) + '\n')
   }
-  emit({ type: 'start', id: record.id, mode, models })
+  emit({ type: 'start', id: record.id, mode, models, source: record.source })
   const signal = AbortSignal.timeout(deadlineMs)
   const budget = createBudget(limits.dollars, signal, emit)
   const provider = createProvider(env.OPENROUTER_API_KEY, fetchImpl, budget)
@@ -134,7 +134,7 @@ export async function handleRun(req, res, { env = process.env, fetchImpl, store 
 
   const finishedAt = new Date().toISOString()
   const response = {
-    id: record.id, mode, ...result,
+    id: record.id, mode, source: record.source, ...result,
     budget: { ...result.budget, ...budget.snapshot() }
   }
   try {

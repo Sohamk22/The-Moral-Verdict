@@ -27,7 +27,7 @@ test('validates the case, stores completed runs and fails safely using a mocked 
   const noFetch = () => { throw new Error('HTTP input should be rejected prior to model calls') }
   const altered = { ...CASE, title: 'A tampered case' }
   assert.equal((await invoke(request({ charge: altered }), noFetch)).status, 400)
-  assert.equal((await invoke(request({ charge: CASE }, { method: 'GET' }), noFetch)).status, 405)
+  assert.equal((await invoke(request({ charge: CASE }, { method: 'DELETE' }), noFetch)).status, 405)
   assert.equal((await invoke(request({ charge: CASE }), noFetch, {})).status, 503)
   
   const calls = []

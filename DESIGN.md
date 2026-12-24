@@ -8,9 +8,9 @@ Browser holds run results in memory. A single fixed evidence catalog is the sour
 
 ## User flow and hierarchy
 
-A compact masthead names Tribunal AI. The official case question is the focal point. Show the fixed record, evidence references, and run controls. On submission show a working state, disable duplicate clicks and announce progress. On failure show the failure and a retry action. On success move focus to the independent rulings. Each ruling shows the role and principle, verdict, reasons, objection and deciding doubt. Show supporting arguments and a separate run budget below. Add the fact-to-claim map after the core workflow passes verification. A fact link navigates to its fact; each fact shows which advocate and judge claims cite it. Link targets and focus must work by keyboard. Empty and unknown telemetry get plain text.
+The original doors, parchment case scroll, actors, animated court, evidence tome, independent bench and wax-sealed verdicts define the interaction. Select the mode and choose live hearing or recording at the scroll. In a live hearing, the current stage and model progress appear in the existing courtroom. Validated advocates become selectable as their results arrive. Navigation is available while models execute. The verdict scene remains unavailable until the terminal protocol is persisted. On failure the notice explains the cause and the user can revisit validated briefs, telemetry or available recordings. Nothing is presented as a substitute verdict.
 
-Use a warm paper canvas, dark ink, restrained plum or oxblood accents, fine rules and a compact serif/sans hierarchy. Use readable line lengths and equal visual weight for the judges. Use responsive grids, clear focus and sufficient contrast. Avoid animations and decorative images.
+A replay uses a stored result and recorded telemetry without paid calls. Both verdict seals and evidence links work during replay. Keep visual motion settings, keyboard-accessible buttons and muted-by-default audio from the prototype. Local styles are compiled from the prototype's pinned Tailwind 3.4.17 utilities. The original raster assets are extracted into runtime files without re-encoding.
 
 ## Verification
 

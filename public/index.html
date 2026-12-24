@@ -1,41 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tribunal AI</title>
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Moral Verdict — An AI Tribunal</title>
+  <link rel="stylesheet" href="/utilities.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/courtroom.css" />
 </head>
 <body>
-    <header>
-        <h1>Tribunal AI</h1>
-        <nav>
-            <a href="#charge">Charge</a>
-            <a href="#protocol">Protocol</a>
-        </nav>
+  <div id="viewport">
+    <!-- ===================================================================
+         2.5D LIVING COURTROOM CAMERA RIG
+         =================================================================== -->
+    <div id="camera-rig" class="cam-outside">
+      <!-- Layer 1: Great Hall Interior -->
+      <div id="hall-bg"></div>
+
+      <!-- Layer 2: Volumetric Light Shafts -->
+      <div class="light-shaft left"></div>
+      <div class="light-shaft center"></div>
+      <div class="light-shaft right"></div>
+
+      <!-- Layer 3: Gently Swaying Velvet Banners -->
+      <div class="banner b1"></div>
+      <div class="banner b2"></div>
+      <div class="banner b3"></div>
+      <div class="banner b4"></div>
+
+      <!-- Layer 4: Isolated Judicial Pillars (visible during Deliberation) -->
+      <div id="pillar-kant" class="judge-pillar"></div>
+      <div id="pillar-mill" class="judge-pillar"></div>
+      <div id="pillar-arendt" class="judge-pillar"></div>
+
+      <!-- Layer 5: Floating Candles & Golden Motes Canvas -->
+      <canvas id="fx-canvas" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 15;"></canvas>
+
+      <!-- Layer 6: The Seven Living Participants (Actual Body Presence) -->
+      <div id="actors-layer"></div>
+
+      <!-- Layer 7: Interactive Evidence Table Hotspot -->
+      <button id="evidence-hotspot" type="button" aria-label="Open the Ancient Evidence Tome">
+        <span class="table-book-glow"></span>
+        <span class="table-label">Evidence Tome</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================
+         SCENE 1: ENORMOUS 3D SWINGING COURTROOM DOORS
+         =================================================================== -->
+    <div id="entrance-overlay">
+      <div id="door-left" class="door-leaf"></div>
+      <div id="door-right" class="door-leaf"></div>
+      <div id="door-light-spill"></div>
+      <div id="entrance-ui">
+        <div class="text-[11px] uppercase tracking-[0.34em] text-[#e6c67f] mb-4 font-display opacity-90">
+          An AI Tribunal · Interactive Courtroom
+        </div>
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.06em] text-[#fbf4e4] drop-shadow-[0_6px_30px_rgba(0,0,0,0.85)]">
+          The Moral Verdict
+        </h1>
+        <p class="font-serif italic text-xl sm:text-3xl text-[#f2e2c2] mt-4 max-w-2xl leading-snug drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">
+          “Was Jon Snow justified in killing Daenerys Targaryen?”
+        </p>
+
+        <button id="btn-enter" type="button" class="mt-9 group inline-flex items-center gap-3 px-9 py-3.5 rounded-full bg-gradient-to-r from-[#a87e34] via-[#d9b468] to-[#a87e34] text-[#14100b] font-display text-sm sm:text-base font-bold uppercase tracking-[0.18em] shadow-[0_12px_38px_rgba(200,162,88,0.38)] hover:brightness-110 transition-all cursor-pointer">
+          Enter the Tribunal
+        </button>
+
+        <button id="btn-skip-entrance" type="button" class="mt-4 text-xs uppercase tracking-[0.2em] text-[#c7b799] hover:text-[#f6e8c8] transition-colors cursor-pointer bg-transparent border-0">
+          Skip Entrance Animation
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         GAVEL STRIKE VISUAL EFFECT
+         =================================================================== -->
+    <div id="gavel-overlay" aria-hidden="true">
+      <div class="gavel-ring"></div>
+      <div class="gavel-svg-wrap">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <rect x="24" y="22" width="52" height="24" rx="5" fill="#704a26" stroke="#e6c67f" stroke-width="2" />
+          <rect x="29" y="22" width="7" height="24" fill="#c8a258" opacity="0.65" />
+          <rect x="64" y="22" width="7" height="24" fill="#c8a258" opacity="0.65" />
+          <rect x="46" y="46" width="8" height="58" rx="4" transform="rotate(-30 50 46)" fill="#5a381a" stroke="#c8a258" stroke-width="1.5" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         DISCREET TOP NAVIGATION HUD (Environment First)
+         =================================================================== -->
+    <header id="hud-top" class="fixed top-0 inset-x-0 z-40 px-3 sm:px-5 py-3 flex items-center justify-between gap-2 pointer-events-none opacity-0 transition-opacity duration-700">
+      <button id="hud-home" type="button" class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-[#c8a258]/30 hover:border-[#c8a258]/70 transition-colors cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-[#e6c67f]"></span>
+        <span class="font-display text-[11px] sm:text-xs tracking-[0.14em] text-[#f5ebd8]">The Moral Verdict</span>
+      </button>
+
+      <!-- Subtle Scene Dots -->
+      <nav id="scene-nav" aria-label="Courtroom scenes" class="pointer-events-auto hidden md:flex items-center gap-1 px-2 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10">
+      </nav>
+
+      <!-- Compact Utility Controls -->
+      <div class="pointer-events-auto flex items-center gap-1.5">
+        <button id="btn-audio" type="button" title="Toggle Ambient Sound & Effects (Muted by default)" class="px-2.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[#d8cbb4] hover:text-[#f5ebd8] hover:border-[#c8a258]/50 text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer">
+          <span id="audio-icon">🔇</span>
+          <span class="hidden sm:inline" id="audio-label">Muted</span>
+        </button>
+        <button id="btn-motion" type="button" title="Toggle Reduced Motion" class="px-2.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[#d8cbb4] hover:text-[#f5ebd8] text-[11px] transition-colors cursor-pointer">
+          Motion
+        </button>
+        <button id="btn-telemetry" type="button" title="Technical Transparency & Telemetry" class="px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-[#c8a258]/35 text-[#e6c67f] hover:bg-[#c8a258]/20 text-[11px] font-medium transition-colors cursor-pointer">
+          Telemetry
+        </button>
+      </div>
     </header>
-    <main>
-        <section id="charge">
-            <h2 id="question">Charge sheet</h2>
-            <p id="source"></p>
-            <div id="record"></div>
-            <ol id="facts"></ol>
-            <ul id="questions"></ul>
-            <form id="run-form">
-                <label for="token">Run access code (if required)</label>
-                <input type="password" id="token" autocomplete="off">
-                <button type="submit" id="run-button">Submit charge sheet</button>
-            </form>
-        </section>
-        <section id="results" hidden>
-            <h2 id="protocol" tabindex="-1">Protocol</h2>
-            <div id="rulings" class="rulings"></div>
-            <div id="arguments"></div>
-            <div id="evidence"></div>
-            <div id="budget"></div>
-        </section>
-        <div id="status" role="status" aria-live="polite"></div>
-    </main>
-    <script type="module" src="/app.mjs"></script>
+
+    <!-- ===================================================================
+         DYNAMIC SCENE OVERLAYS (Scroll, Dialogue, Book, Deliberation, Verdicts)
+         =================================================================== -->
+    <p id="hearing-notice" role="status" aria-live="polite" class="fixed top-14 left-1/2 -translate-x-1/2 w-max max-w-[92vw] z-40 px-3 py-2 rounded bg-black/80 border border-[#c8a258]/30 text-[#f2e2c2] text-xs text-center" hidden></p>
+    <div id="scene-ui-root" class="fixed inset-0 z-30 pointer-events-none flex flex-col justify-end"></div>
+
+    <!-- ===================================================================
+         FULL PARLIAMENT / PARCHMENT BRIEF MODAL
+         =================================================================== -->
+    <div id="folio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm"></div>
+
+    <!-- ===================================================================
+         TELEMETRY & FAULT-RECOVERY DRAWER
+         =================================================================== -->
+    <div id="telemetry-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-xs"></div>
+  </div>
+
+  <script type="module" src="/app.mjs"></script>
+
 </body>
 </html>

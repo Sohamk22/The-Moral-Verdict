@@ -1,38 +1,40 @@
-# Tribunal AI
+# The Moral Verdict
 
-Tribunal AI gives four advocates the same case record and asks three judges to rule independently. It presents their reasons and supporting evidence so the reader can decide whether Jon Snow was justified in case TRB-JS-001.
+An interactive Tribunal for TRB-JS-001, the course's official Jon Snow case. Four advocates prepare independent briefs and three judges hear all four briefs. Each judge rules independently through the Kant, Mill or Arendt framework. The three verdict scrolls remain separate.
 
 ## Run locally
 
 Use Node.js 24.
 
-```sh
+~~~sh
 npm ci
+npm run build
 npm test
-npm start
-```
+~~~
 
-Open [Tribunal AI locally](http://127.0.0.1:3000). Review the official charge sheet and submit it. The three rulings appear independently, with separate advocate arguments, evidence links and a run budget.
+Copy `.env.example` to `.env.local` and set any secrets privately. Start with `npm start` and open [the courtroom](http://127.0.0.1:3000). Neither the browser nor Git receives the OpenRouter key. Automated tests use injected mock transports without paid calls.
 
-Set `OPENROUTER_API_KEY` in the server environment to run the live panel. With the key absent, the UI shows that the server is unavailable. The automated tests use injected mock responses and make no live calls. The default model is `openai/gpt-4.1-mini` for both stages. Set `ADVOCATE_MODEL` and `JUDGE_MODEL` to override it with structured-output-compatible OpenRouter model IDs.
+- **Version 1** uses one configured OpenRouter model for all seven roles.
+- **Version 2** uses seven distinct models in the order shown in `.env.example`.
+- **Recorded hearing** opens the latest completed live run for the selected version. The verdict screen also links to that specific run. Recordings can be read without OpenRouter credits and are labelled with their mode and date. Complete one live run per version to seed both replays.
 
-Run records are stored as private JSON files in `.runs/` by default. Set `TRIBUNAL_RUN_DIR` to change the directory. Keep credentials and run records outside Git.
+In the courtroom, enter your separate live-run access code if the server requires one, then strike the gavel. The hearing shows each validated advocate as they become ready. Visit the bench to open the verdicts once all three have been saved. The evidence tome links arguments and rulings to the official fact IDs. Telemetry shows actual provider token and USD fields where available.
 
-## Prepare Vercel
+## Vercel
 
-Import the [submission repository](https://github.com/Sohamk22/The-Moral-Verdict) in Vercel and use Node.js 24. The included configuration serves `public/` and the Node function at `/api/run` with a 120-second platform limit.
+Use the included Vercel configuration and Node.js 24. Vercel runs `npm run build`, publishes the courtroom assets and serves the hearing and replay API at `/api/run`.
 
-1. Connect a private Vercel Blob store and expose its server-side `BLOB_READ_WRITE_TOKEN`.
-2. Set the instructor’s `OPENROUTER_API_KEY` as a server environment variable.
-3. Set a private `TRIBUNAL_RUN_TOKEN`. Enter this application access code in the deployed UI to authorize a run. It is separate from the OpenRouter credential.
-4. Deploy and verify a full live run and its persistent record before submitting the repository and application URLs.
+1. Connect **private Vercel Blob storage** and expose `BLOB_READ_WRITE_TOKEN` to the deployment.
+2. Set `OPENROUTER_API_KEY` as a server environment variable using the instructor's key. Set a separate private `TRIBUNAL_RUN_TOKEN` and use that code in the live courtroom. Configure both in the Vercel dashboard and redeploy after saving the settings.
+3. Leave the documented model defaults or set `TRIBUNAL_SINGLE_MODEL` and `TRIBUNAL_MODELS`. The seven-model list must contain seven distinct schema-compatible OpenRouter IDs.
+4. Run one hearing for each mode, then verify both replays. Submit the public repository URL and the verified deployment URL.
 
-The local mock workflow has been verified. A live OpenRouter run and deployed Blob storage require the deployment configuration above. GitHub push authorization is pending.
+Defaults allow eight hearing starts per UTC day, 1,200 completion tokens and 24 KiB of request data per attempt, a 90-second model deadline, seven calls and at most one shared retry for a transient failure. Routing limits are $0.50 per million input tokens and $2.00 per million output tokens. The local estimated run budget defaults to $0.13 and reserves an allowance when usage is unknown. Actual billing is reported separately. Set a spending limit on the instructor's OpenRouter key separately. Local recordings use `.runs/` unless `TRIBUNAL_RUN_DIR` is set.
 
 ## Engineering record
 
-- [Specification and acceptance criteria](SPEC.md)
-- [Architecture and interface design](DESIGN.md)
+- [Specification](SPEC.md)
+- [Design](DESIGN.md)
 - [Course context](CLAUDE.md)
 - [OpenCode instructions](AGENTS.md)
-- [Engineering audit](AUDIT.md)
+- [Audit](AUDIT.md)

@@ -18,3 +18,26 @@ test('keeps a durable terminal record across store instances', async () => {
     await rm(TRIBUNAL_RUN_DIR, { recursive: true, force: true })
   }
 })
+
+test('enforces quota across store instances and only reads completed live replays', async () => {
+  const TRIBUNAL_RUN_DIR = await mkdtemp(join(tmpdir(), 'tribunal-replay-test-'))
+  try {
+    const store = createStore({ TRIBUNAL_RUN_DIR })
+    const ids = await Promise.all(Array.from({ length: 5 }, () =>
+      createStore({ TRIBUNAL_RUN_DIR }).claim('2026-12-24', 2)))
+    assert.equal(ids.filter(Boolean).length, 2)
+
+    const record = { id: randomUUID(), mode: 'single', caseId: 'TRB-JS-001', status: 'completed', result: { ok: true } }
+    await store.save({ ...record, source: 'mock' })
+    assert.equal(await store.replay('single', record.id), null)
+    await store.save({ ...record, source: 'live', status: 'failed' })
+    assert.equal(await store.replay('single', record.id), null)
+    const genuineFixture = { ...record, source: 'live' }
+    await store.save(genuineFixture)
+    await store.publish(genuineFixture)
+    assert.deepEqual(await store.replay('single'), genuineFixture)
+    assert.equal(await store.replay('multi', record.id), null)
+  } finally {
+    await rm(TRIBUNAL_RUN_DIR, { recursive: true, force: true })
+  }
+})
