@@ -25,3 +25,10 @@ Checkpoint due 22 Dec 2026 at 12:00 IST. Final due 24 Dec 2026 at 23:59 IST. The
 ## Scope boundaries
 
 Single official case. No account system, arbitrary uploads, arbitrary user data, legal judgments, verdict aggregation, or autonomous actions. Read the instructor’s OpenRouter key and model IDs only from server-side configuration. Mock only when explicitly selected in tests, and identify all mock data as such. Fixture-based verification is separate from production deliberation.
+
+## Final courtroom integration
+
+- T10. V1 uses one configured model for all seven isolated calls. V2 requires seven distinct configured model IDs and verifies reported model identities before sealing a panel. Both modes reuse the exact charge sheet, prompts, role schemas, evidence constraints and stage order.
+- T11. The supplied courtroom is the application UI. Its doors, actors, evidence tome, verdict seals and visual effects remain. Role progress reflects real server events. Partial hearings show validated advocate arguments and usage only. A failed or unsaved hearing yields no panel verdicts.
+- T12. Limit live hearings with an atomic server-side daily quota, bounded request sizes and per-attempt time and token limits, fixed OpenRouter price ceilings, a configurable run budget, and at most one shared transient retry. Model access credentials stay server-side.
+- T13. A recorded replay loads a genuinely completed live record from server storage without invoking OpenRouter. Mock results, failed runs and pre-upgrade records with no verified provenance are excluded. The UI identifies recordings and their mode and date.

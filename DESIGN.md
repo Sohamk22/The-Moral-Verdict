@@ -25,3 +25,9 @@ On rerun, clear the previous results when the new submission starts. Restore the
 The HTTP boundary validates the body size, content type and canonical case before it creates the provider. Outbound requests use a fixed endpoint with redirects disabled. The handler returns a generic error and preserves the panel's per-call metadata when a stage fails.
 
 The initial interface shows the charge sheet, submit control and persistent run ID when returned. The protocol appears only after successful verification of all roles. The application access code is optional in local development and required for live Vercel runs. The code is kept in the current page and sent in a dedicated request header.
+
+## Supplied courtroom and runtime contract
+
+Preserve the attached prototype's visual layers and original assets. Replace only mock data, timers, telemetry and simulated faults. Read the canonical case from the shared module and keep the prototype's actor identifiers mapped to official backend role IDs. Either mode goes through the same engine. Only model selection changes.
+
+Stream live status and validated advocate briefs as newline-delimited JSON. Judges begin after all four briefs validate. Their individual status may update while the verdicts stay sealed until a complete result has been persisted. Keep a separate recorded-hearing action on the case scroll. A replay uses its stored mode, transcript and telemetry without an API key. Disable duplicate submissions, surface configuration and budget failures, and preserve safe partial results.

@@ -50,3 +50,8 @@
 - `npm test` passed seven tests with explicit mock responses. The captured calls proved four advocate contexts finish before any of the three judge contexts and that judges receive the advocate arguments without peer rulings. The validation tests rejected invalid verdicts, unknown facts, extra fields, wrong argument counts and overlong closings. The HTTP fixture verified success and failure records. The transport and persistence tests used no live service.
 - Local browser verification with a mocked OpenRouter response rendered three equal columns on desktop, one column at 390 px, four advocate sections, all seven usage rows, and the evidence map. The Jon Snow backlink opened its disclosure and focused the cited claim. A separate preview without an OpenRouter key showed the explicit configuration failure with zero verdict cards and an enabled retry.
 - The supplied GitHub remote is connected. The device code expired and a noninteractive push dry run failed for missing credentials. No push or deployment is claimed. Vercel is configured and the README records the steps to provision private storage and perform the live smoke test with the instructor's key.
+
+## Final courtroom integration
+
+- Reviewed the supplied Gemini frontend as prototype material. It contains synthetic role outputs, timers, evidence IDs and telemetry. Retain its design and assets, connect its status displays to live events, and remove synthetic results from the public UI.
+- Plan: verify the OpenRouter role roster, add bounded model routing and honest progress in the existing engine, connect the prototype, test both modes and replay with explicit mock transport, then prepare deployment and verify GitHub access.

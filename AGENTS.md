@@ -9,3 +9,5 @@ Runtime credentials stay server-side. Apply bounded requests and record runs dur
 Validation is a separate pure boundary. Check exact role fields, point counts, text and citation constraints before any model value enters the next stage or a saved protocol.
 
 Local development serves only the explicit public assets over loopback and uses the same run handler as Vercel. Keep mock data in the test directory.
+
+For the final integration use the supplied courtroom layout. Model routing, streaming and recorded replay must not change the official role prompts, case or validator. Never record a mocked run as a genuine replay.
