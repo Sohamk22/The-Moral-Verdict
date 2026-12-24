@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "@vercel/blob": "^3.0.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
   }
 }

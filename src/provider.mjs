@@ -1,3 +1,5 @@
+import { HearingError, MAX_COMPLETION_TOKENS, MAX_REQUEST_BYTES, PRICE_CEILINGS } from './budget.mjs'
+
 const endpoint = 'https://openrouter.ai/api/v1/chat/completions'
 const text = { type: 'string' }
 
@@ -13,51 +15,70 @@ const schemas = {
   judge: object({ verdict: { type: 'string', enum: ['JUSTIFIED', 'NOT JUSTIFIED'] }, principle: text, reasons: claims, ...common })
 }
 
-export function createProvider(key, fetchImpl = globalThis.fetch) {
-  return async ({ model, messages, stage, signal }) => {
+export function createProvider(key, fetchImpl = globalThis.fetch, budget) {
+  return async ({ model, messages, stage, signal, roleId }) => {
     const schema = schemas[stage]
     if (!schema) throw new Error('Unsupported stage')
 
     const body = JSON.stringify({
       model,
       messages,
-      max_tokens: 1200,
+      max_tokens: MAX_COMPLETION_TOKENS,
       provider: {
         require_parameters: true,
         allow_fallbacks: false,
-        max_price: { prompt: 2, completion: 8, request: 0 }
+        max_price: PRICE_CEILINGS
       },
       response_format: { type: 'json_schema', json_schema: { name: stage, strict: true, schema } }
     })
-    if (Buffer.byteLength(body) > 24576) throw new Error('Request exceeds the prompt budget')
-
-    const timeout = AbortSignal.timeout(45_000)
-    const response = await fetchImpl(endpoint, {
-      method: 'POST',
-      redirect: 'error',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-      body,
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout
-    })
-    if (!response.ok) throw new Error('Model request failed')
-
-    const data = await response.json()
-    const choice = data.choices?.[0]
-    let value = null
-    if (choice?.finish_reason === 'stop' && !choice.message?.refusal && typeof choice.message?.content === 'string') {
+    const bytes = Buffer.byteLength(body)
+    if (bytes > MAX_REQUEST_BYTES) throw new HearingError('budget')
+    const ceiling = (bytes * PRICE_CEILINGS.prompt + MAX_COMPLETION_TOKENS * PRICE_CEILINGS.completion) / 1_000_000
+    const attempt = async () => {
+      const finish = budget?.reserve(ceiling)
+      const timeout = AbortSignal.timeout(38_000)
+      let result
       try {
-        value = JSON.parse(choice.message.content)
-      } catch {
-        // Preserve usage for a response rejected by local validation.
+        const response = await fetchImpl(endpoint, {
+          method: 'POST', redirect: 'error',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+          body,
+          signal: signal ? AbortSignal.any([signal, timeout]) : timeout
+        })
+        if (!response.ok) {
+          if (response.status === 402) throw new HearingError('credits')
+          if ([401, 403].includes(response.status)) throw new HearingError('credentials')
+          if (response.status === 429) throw new HearingError('rate_limit', true)
+          throw new HearingError('provider', response.status >= 500)
+        }
+        const data = await response.json()
+        const choice = data.choices?.[0]
+        let value = null
+        if (choice?.finish_reason === 'stop' && !choice.message?.refusal && typeof choice.message?.content === 'string') {
+          try { value = JSON.parse(choice.message.content) } catch { /* Invalid structured output stays null. */ }
+        }
+        const number = value => Number.isFinite(value) && value >= 0 ? value : null
+        result = {
+          value, model: typeof data.model === 'string' ? data.model : null,
+          promptTokens: number(data.usage?.prompt_tokens),
+          completionTokens: number(data.usage?.completion_tokens),
+          costUsd: number(data.usage?.cost)
+        }
+      } catch (error) {
+        const failure = error instanceof HearingError ? error
+          : new HearingError(timeout.aborted || signal?.aborted ? 'timeout' : 'provider', !signal?.aborted)
+        finish?.({ roleId, requestedModel: model, status: failure.code, costUsd: null })
+        throw failure
       }
+      const { value, ...usage } = result
+      finish?.({ roleId, requestedModel: model, ...usage, status: value ? 'received' : 'invalid_output' })
+      return result
     }
-
-    return {
-      value,
-      model: typeof data.model === 'string' ? data.model : null,
-      promptTokens: data.usage?.prompt_tokens ?? null,
-      completionTokens: data.usage?.completion_tokens ?? null,
-      costUsd: data.usage?.cost ?? null
+    try {
+      return await attempt()
+    } catch (error) {
+      if (budget?.retry(error)) return attempt()
+      throw error
     }
   }
 }

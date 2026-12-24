@@ -5,6 +5,8 @@ import { PROFILES } from './profiles.mjs'
 import { runPanel } from './engine.mjs'
 import { createProvider } from './provider.mjs'
 import { createStore } from './run-store.mjs'
+import { modelPlan } from './models.mjs'
+import { createBudget, hearingLimits } from './budget.mjs'
 
 const limit = 16 * 1024
 
@@ -36,21 +38,41 @@ function matchesToken(expected, supplied) {
   return expectedBytes.length === suppliedBytes.length && timingSafeEqual(expectedBytes, suppliedBytes)
 }
 
-export async function handleRun(req, res, { env = process.env, fetchImpl = globalThis.fetch, store } = {}) {
+const modes = ['single', 'multi']
+const deadlineMs = 90_000
+
+export async function handleRun(req, res, { env = process.env, fetchImpl, store } = {}) {
   const send = (status, body, headers = {}) => {
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers })
     res.end(JSON.stringify(body))
   }
 
-  if (req.method !== 'POST') return send(405, { ok: false, stage: 'request' }, { Allow: 'POST' })
+  if (req.method === 'GET') {
+    const query = new URL(req.url || '/', 'http://localhost').searchParams
+    if (!modes.includes(query.get('mode'))) return send(400, { ok: false, stage: 'request' })
+    try {
+      store ??= createStore(env)
+      const record = await store.replay(query.get('mode'), query.get('id') ?? undefined)
+      if (!record) return send(404, { ok: false, stage: 'no_replay' })
+      return send(200, { ...record.result, id: record.id, mode: record.mode, recordedAt: record.finishedAt })
+    } catch {
+      return send(503, { ok: false, stage: 'storage' })
+    }
+  }
+  if (req.method !== 'POST') return send(405, { ok: false, stage: 'request' }, { Allow: 'GET, POST' })
   if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     return send(415, { ok: false, stage: 'request' })
   }
 
+  let mode
   try {
     const body = await readBody(req)
     if (!body || body.length > limit) return send(413, { ok: false, stage: 'request' })
-    if (!isDeepStrictEqual(JSON.parse(body), { charge: CASE })) return send(400, { ok: false, stage: 'charge' })
+    const data = JSON.parse(body)
+    mode = data.mode ?? 'single'
+    if (!modes.includes(mode) || !isDeepStrictEqual(data, data.mode === undefined ? { charge: CASE } : { charge: CASE, mode })) {
+      return send(400, { ok: false, stage: 'charge' })
+    }
   } catch {
     return send(400, { ok: false, stage: 'charge' })
   }
@@ -63,38 +85,71 @@ export async function handleRun(req, res, { env = process.env, fetchImpl = globa
     return send(403, { ok: false, stage: 'access' })
   }
 
-  const record = { id: randomUUID(), caseId: CASE.id, startedAt: new Date().toISOString() }
+  let models, limits
+  try {
+    models = modelPlan(mode, env)
+    limits = hearingLimits(env)
+  } catch {
+    return send(503, { ok: false, stage: 'configuration' })
+  }
+
+  const record = {
+    id: randomUUID(), caseId: CASE.id, mode,
+    source: fetchImpl ? 'mock' : 'live', startedAt: new Date().toISOString()
+  }
   try {
     store ??= createStore(env)
+    if (record.source === 'live' && !await store.claim(record.startedAt.slice(0, 10), limits.dailyRuns)) {
+      return send(429, { ok: false, stage: 'daily_limit' })
+    }
     await store.save({ ...record, status: 'running' })
   } catch {
     return send(503, { ok: false, stage: 'storage' })
   }
 
-  const signal = AbortSignal.timeout(90_000)
-  const provider = createProvider(env.OPENROUTER_API_KEY, fetchImpl)
+  const streaming = req.headers.accept?.includes('application/x-ndjson') && typeof res.write === 'function'
+  if (streaming) {
+    res.writeHead(200, {
+      'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store, no-transform',
+      'X-Accel-Buffering': 'no'
+    })
+    res.flushHeaders?.()
+  }
+  const emit = event => {
+    if (streaming && !res.destroyed && !res.writableEnded) res.write(JSON.stringify(event) + '\n')
+  }
+  emit({ type: 'start', id: record.id, mode, models })
+  const signal = AbortSignal.timeout(deadlineMs)
+  const budget = createBudget(limits.dollars, signal, emit)
+  const provider = createProvider(env.OPENROUTER_API_KEY, fetchImpl, budget)
   let result
   try {
     result = await runPanel({
-      charge: CASE,
-      profiles: PROFILES,
-      advocateModel: env.ADVOCATE_MODEL || 'openai/gpt-4.1-mini',
-      judgeModel: env.JUDGE_MODEL || 'openai/gpt-4.1-mini',
+      charge: CASE, profiles: PROFILES, models, strictModels: true, onEvent: emit,
       complete: request => provider({ ...request, signal })
     })
   } catch {
     result = { ok: false, stage: 'execution' }
   }
 
-  try {
-    await store.save({
-      ...record,
-      finishedAt: new Date().toISOString(),
-      status: result.ok ? 'completed' : 'failed',
-      result
-    })
-  } catch {
-    return send(503, { id: record.id, ok: false, stage: 'storage', budget: result.budget })
+  const finishedAt = new Date().toISOString()
+  const response = {
+    id: record.id, mode, ...result,
+    budget: { ...result.budget, ...budget.snapshot() }
   }
-  return send(result.ok ? 200 : 502, { id: record.id, ...result })
+  try {
+    const completed = { ...record, finishedAt, status: result.ok ? 'completed' : 'failed', result: response }
+    await store.save(completed)
+    if (result.ok && record.source === 'live') {
+      try { await store.publish(completed) } catch { response.replayIndexUnavailable = true }
+    }
+  } catch {
+    const failed = { id: record.id, mode, ok: false, stage: 'storage', budget: response.budget }
+    if (!streaming) return send(503, failed)
+    emit({ type: 'result', result: failed })
+    return res.end()
+  }
+  if (!streaming) return send(result.ok ? 200 : 502, response)
+  emit({ type: 'result', result: response })
+  return res.end()
 }
