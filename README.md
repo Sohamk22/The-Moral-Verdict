@@ -26,7 +26,7 @@ Production courtroom: [the-moral-verdict.vercel.app](https://the-moral-verdict.v
 
 Use the included Vercel configuration and Node.js 24. Vercel runs `npm run build`, publishes the courtroom assets and serves the hearing and replay API at `/api/run`.
 
-1. Connect **private Vercel Blob storage** and expose `BLOB_READ_WRITE_TOKEN` to the deployment.
+1. Connect **private Vercel Blob storage** via OIDC. Vercel sets `BLOB_STORE_ID` and supplies the runtime identity.
 2. Set `OPENROUTER_API_KEY` as a server environment variable using the instructor's key. Set a separate private `TRIBUNAL_RUN_TOKEN` and use that code in the live courtroom. Configure both in the Vercel dashboard and redeploy after saving the settings.
 3. Leave the documented model defaults or set `TRIBUNAL_SINGLE_MODEL` and `TRIBUNAL_MODELS`. The seven-model list must contain seven distinct schema-compatible OpenRouter IDs.
 4. Run one hearing for each mode, then verify both replays. Submit the public repository URL and the verified deployment URL.

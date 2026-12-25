@@ -41,3 +41,11 @@ test('enforces quota across store instances and only reads completed live replay
     await rm(TRIBUNAL_RUN_DIR, { recursive: true, force: true })
   }
 })
+
+test('prefers production workload identity, with local disk as the development default', async () => {
+  const { blobOptions } = await import('../src/blob-config.mjs')
+  assert.deepEqual(blobOptions({ VERCEL: '1', BLOB_STORE_ID: 'store_fixture', BLOB_READ_WRITE_TOKEN: 'fixture' }), { storeId: 'store_fixture' })
+  assert.deepEqual(blobOptions({ BLOB_READ_WRITE_TOKEN: 'fixture' }), { token: 'fixture' })
+  assert.equal(blobOptions({}), null)
+  assert.throws(() => blobOptions({ VERCEL: '1' }), /Private run storage is unavailable/)
+})

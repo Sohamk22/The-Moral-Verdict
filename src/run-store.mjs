@@ -1,26 +1,26 @@
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { blobOptions } from './blob-config.mjs'
 
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
 export function createStore(env = process.env) {
-  const token = env.BLOB_READ_WRITE_TOKEN
-  if (env.VERCEL && !token) throw new Error('Private run storage is unavailable')
+  const credentials = blobOptions(env)
   const directory = resolve(env.TRIBUNAL_RUN_DIR || '.runs')
 
   async function write(path, text, exclusive = false) {
-    if (token) {
+    if (credentials) {
       const { put, head } = await import('@vercel/blob')
       try {
         await put(path, text, {
           access: 'private', allowOverwrite: !exclusive, addRandomSuffix: false,
-          contentType: 'application/json', token
+          contentType: 'application/json', ...credentials
         })
       } catch (error) {
         if (!exclusive) throw error
         // The Blob service prevents overwrites. Verify a collision before proceeding to another slot.
-        try { await head(path, { token }) } catch { throw error }
+        try { await head(path, credentials) } catch { throw error }
         return false
       }
       return true
@@ -48,9 +48,9 @@ export function createStore(env = process.env) {
   }
 
   async function read(path) {
-    if (token) {
+    if (credentials) {
       const { get } = await import('@vercel/blob')
-      const response = await get(path, { access: 'private', token, useCache: false })
+      const response = await get(path, { access: 'private', ...credentials, useCache: false })
       return response?.stream ? new Response(response.stream).json() : null
     }
     try {
