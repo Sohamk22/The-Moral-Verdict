@@ -20,7 +20,7 @@ The [course program](https://theagentic.work/program), [submission rules](https:
 | T8 | A public GitHub repository has the six initial docs, reproducible local run instructions, tests, and a linked audit trail. The app is deployed publicly and the README records the deployment URL and how to exercise the live workflow. |
 | T9 | Persist each run in server-side storage with a generated ID, timestamps, status, validated protocol or failure, and usage metadata. Keep credentials, raw provider errors and request headers out of records. Missing required configuration yields a clear unavailable state. |
 
-Checkpoint due 22 Dec 2026 at 12:00 IST. Final due 24 Dec 2026 at 23:59 IST. The portal already marked the checkpoint passed during source review. Use actual commit dates and document the public check's two-week threshold if applicable.
+Checkpoint due 22 Dec 2026 at 12:00 IST. The signed-in Projects page lists the final deadline as 29 Dec 2026 at 23:55 IST. This supersedes the date in the original Session 4 deck. The portal already marked the checkpoint passed during source review. Preserve actual commit dates. The general reviewer asks for commits on at least five days over at least two weeks. The recorded project history spans fewer days, so this check may fail.
 
 ## Scope boundaries
 

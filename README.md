@@ -22,6 +22,8 @@ In the courtroom, enter your separate live-run access code if the server require
 
 ## Vercel
 
+Production courtroom: [the-moral-verdict.vercel.app](https://the-moral-verdict.vercel.app).
+
 Use the included Vercel configuration and Node.js 24. Vercel runs `npm run build`, publishes the courtroom assets and serves the hearing and replay API at `/api/run`.
 
 1. Connect **private Vercel Blob storage** and expose `BLOB_READ_WRITE_TOKEN` to the deployment.
@@ -38,3 +40,15 @@ Defaults allow eight hearing starts per UTC day, 1,200 completion tokens and 24 
 - [Course context](CLAUDE.md)
 - [OpenCode instructions](AGENTS.md)
 - [Audit](AUDIT.md)
+
+
+## Submission checklist
+
+| Deliverable | Verification |
+| --- | --- |
+| Official case and all seven role profiles | Shared [case](public/case.mjs), [profiles](src/profiles.mjs) and [acceptance criteria](SPEC.md) cover all required fields, evidence IDs and role boundaries. |
+| Independent panels in both model configurations | Automated tests capture the same prompts and charge sheet for V1 and V2. Judges see the four validated briefs and no peer rulings. |
+| Courtroom protocol and explicit failures | Browser checks exercise both modes using labelled mocks. Verdicts are withheld unless every ruling is valid and the completed result is saved. |
+| Source, context and verification history | The root context files, specification, design, genuine incremental commits and linked [audit](AUDIT.md) are included. |
+| Public deployment and live replay | Production UI is deployed. Complete a real hearing per mode once credentials are configured and confirm both saved replays before portal submission. |
+| Course portal | Submit the public GitHub link and production URL on [Projects](https://theagentic.work/projects). The current deadline is 29 December 2026 at 23:55 IST. |
