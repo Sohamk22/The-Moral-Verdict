@@ -9,13 +9,9 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env.local server.mjs",
     "test": "node --test",
-    "build": "tailwindcss -i ./styles/utilities.css -o ./public/utilities.css --content \"./public/index.html,./public/app.mjs\" --minify",
-    "prestart": "npm run build"
+    "build": "node --check public/app.mjs && node --check public/hearing-stream.mjs && node --check public/hearing-status.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^3.0.1"
-  },
-  "devDependencies": {
-    "tailwindcss": "3.4.17"
   }
 }
