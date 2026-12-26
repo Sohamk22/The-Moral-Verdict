@@ -18,7 +18,7 @@ Copy `.env.example` to `.env.local` and set any secrets privately. Start with `n
 - **Version 2** uses seven distinct models in the order shown in `.env.example`.
 - **Recorded hearing** opens the latest completed live run for the selected version. The verdict screen also links to that specific run. Recordings can be read without OpenRouter credits and are labelled with their mode and date. Complete one live run per version to seed both replays.
 
-Open the charge sheet, select a version, and convene the hearing. Expand Live run access to enter the separate application code if required. Scroll to the rulings or the arguments. Validated briefs appear as they arrive and the three separate verdicts appear once the complete protocol is saved. Evidence links open the relevant official facts. Optional run usage shows the reported tokens and cost.
+Open the courtroom doors or skip directly to the hearing. Read the charge sheet, select a version, and convene the hearing. Expand Live run access to enter the separate application code if required. Scroll to the rulings or the arguments. Validated briefs appear as they arrive and the three separate verdicts appear once the complete protocol is saved. Evidence links open the relevant official facts. Optional run usage shows the reported tokens and cost.
 
 ## Vercel
 

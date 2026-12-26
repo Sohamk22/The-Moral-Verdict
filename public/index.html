@@ -20,12 +20,17 @@
     </nav>
   </header>
   <main id="top">
-    <section class="hero" aria-labelledby="title">
+    <section class="hero" id="entrance" aria-labelledby="title">
+      <div class="door-stage" aria-hidden="true">
+        <div class="door-leaf door-left"></div>
+        <div class="door-leaf door-right"></div>
+        <div class="door-light"></div>
+      </div>
       <div class="hero-copy shell">
         <p class="eyebrow">THE TRIBUNAL <span aria-hidden="true">/</span> TRB-JS-001</p>
         <h1 id="title">The Moral Verdict</h1>
         <p class="case-question" id="question">Was Jon Snow justified in killing Daenerys Targaryen on purpose?</p>
-        <div class="hero-actions"><a class="button gold" href="#hearing">Go to the hearing <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#charge">Read the charge</a></div>
+        <div class="hero-actions"><a class="button gold" id="entrance-action" href="#hearing"><span data-entrance-label>Go to the hearing</span> <span aria-hidden="true">↓</span></a><a class="quiet-link" id="entrance-skip" href="#charge">Read the charge</a></div>
       </div>
     </section>
     <section class="chapter paper" id="charge" aria-labelledby="charge-title">

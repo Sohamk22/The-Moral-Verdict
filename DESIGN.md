@@ -8,7 +8,7 @@ Browser holds run results in memory. A single fixed evidence catalog is the sour
 
 ## User flow and hierarchy
 
-A continuous document introduces the case, expands the official record on request, then offers version selection and one primary hearing action. The independent three-column bench follows, with separately grouped defense and prosecution briefs below. Use sticky chapter links, native disclosures, readable cards and citations back to the charge sheet. On narrow screens sections and verdicts stack in reading order. The current stage is announced inline, validated briefs appear as they finish, and partial results never unlock verdicts. The project uses its own warm paper, burgundy accent and character artwork.
+The original two-leaf courtroom entrance opens over the hero before revealing the hall. It uses the existing warm palette and leaves the document scrollable. Deep links and reduced-motion navigation lead directly to the content. A continuous document introduces the case, expands the official record on request, then offers version selection and one primary hearing action. The independent three-column bench follows, with separately grouped defense and prosecution briefs below. Use sticky chapter links, native disclosures, readable cards and citations back to the charge sheet. On narrow screens sections and verdicts stack in reading order. The current stage is announced inline, validated briefs appear as they finish, and partial results never unlock verdicts. The project uses its own warm paper, burgundy accent and character artwork.
 
 ## Verification
 

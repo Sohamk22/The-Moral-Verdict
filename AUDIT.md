@@ -78,3 +78,4 @@
 
 - Intent: merge the original two-leaf door opening with the scroll-first hearing. Preserve the current color palette, chapter layout, and backend. Scope the animation to the hero and keep direct links and reduced-motion navigation immediate.
 - Plan: reuse our original door images and hinge motion. Add a small, progressively enhanced entrance controller, verify normal and bypass paths in the browser, then publish to the same production alias.
+- The first OpenCode response supplied only a call site and tried to import the file from itself. It was excluded. The next turn is limited to a pure enhancement for the committed hero markup.
