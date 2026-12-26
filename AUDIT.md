@@ -79,3 +79,5 @@
 - Intent: merge the original two-leaf door opening with the scroll-first hearing. Preserve the current color palette, chapter layout, and backend. Scope the animation to the hero and keep direct links and reduced-motion navigation immediate.
 - Plan: reuse our original door images and hinge motion. Add a small, progressively enhanced entrance controller, verify normal and bypass paths in the browser, then publish to the same production alias.
 - The first OpenCode response supplied only a call site and tried to import the file from itself. It was excluded. The next turn is limited to a pure enhancement for the committed hero markup.
+- The second OpenCode draft supplied an entrance controller. During review I corrected its link binding, direct-link bypass and skip behavior. The local server serves the controller and original artwork.
+- The build and all 14 automated tests passed. In the local browser, the entrance started closed, opened on activation, led to the hearing, and rendered three independent V1 verdicts using the labelled mock fixture. Direct hearing links and the skip link bypassed the reveal. No paid API calls were made.

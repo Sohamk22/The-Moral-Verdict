@@ -1,4 +1,5 @@
 import { CASE } from './case.mjs'
+import { mountEntrance } from './entrance.mjs'
 import { streamHearing } from './hearing-stream.mjs'
 import { failureMessage } from './hearing-status.mjs'
 
@@ -236,6 +237,7 @@ async function start(replay) {
   }
 }
 
+mountEntrance(byId('entrance'))
 mountCards()
 reset()
 if (location.hash.startsWith('#fact-')) byId('charge-details').open = true

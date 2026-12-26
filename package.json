@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env.local server.mjs",
     "test": "node --test",
-    "build": "node --check public/app.mjs && node --check public/hearing-stream.mjs && node --check public/hearing-status.mjs"
+    "build": "node --check public/app.mjs && node --check public/hearing-stream.mjs && node --check public/hearing-status.mjs && node --check public/entrance.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^3.0.1"

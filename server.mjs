@@ -13,7 +13,8 @@ const files = new Map([
   ['/case.mjs', ['case.mjs', 'text/javascript']],
   ['/hearing-stream.mjs', ['hearing-stream.mjs', 'text/javascript']],
   ['/hearing-status.mjs', ['hearing-status.mjs', 'text/javascript']],
-  ...['hall'].map(name => [`/courtroom/${name}.jpg`, [`courtroom/${name}.jpg`, 'image/jpeg']]),
+  ['/entrance.mjs', ['entrance.mjs', 'text/javascript']],
+  ...['hall', 'doorLeft', 'doorRight'].map(name => [`/courtroom/${name}.jpg`, [`courtroom/${name}.jpg`, 'image/jpeg']]),
   ...['jon', 'tyrion', 'daenerys', 'greyworm', 'kant', 'mill', 'arendt'].map(name => [`/courtroom/${name}.webp`, [`courtroom/${name}.webp`, 'image/webp']])
 ])
 
