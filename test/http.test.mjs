@@ -8,7 +8,7 @@ const fixtureKey = 'sk-or-v1-' + 'fixture'.repeat(8)
 function request(body, { method = 'POST', headers = { 'content-type': 'application/json' } } = {}) {
   return Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]), { method, headers })
 }
-async function invoke(req, fetchImpl, env = {OPENROUTER_API_KEY: fixtureKey}) {
+async function invoke(req, fetchImpl, env = {OPENROUTER_API_KEY: fixtureKey, VERCEL: '1', TRIBUNAL_RUN_TOKEN: 'obsolete'}) {
   const records = []
   const res = {
     headers: {},
@@ -61,4 +61,21 @@ test('validates the case, stores completed runs and fails safely using a mocked 
   assert.equal(result.records.length, 2)
   assert.equal(result.records[0].id, result.records[1].id)
   assert.ok(!JSON.stringify(result.records).includes(fixtureKey))
+})
+
+test('public starts stop at the daily quota before any paid request', async () => {
+  for (const mode of ['single', 'multi']) {
+    const response = {
+      writeHead(status) { this.status = status },
+      end(data) { this.body = JSON.parse(data) }
+    }
+    let cap
+    await handleRun(request({ charge: CASE, mode }), response, {
+      env: { VERCEL: '1', OPENROUTER_API_KEY: fixtureKey },
+      store: { claim: async (day, limit) => { cap = limit; return false } }
+    })
+    assert.equal(cap, 8)
+    assert.equal(response.status, 429)
+    assert.equal(response.body.stage, 'daily_limit')
+  }
 })

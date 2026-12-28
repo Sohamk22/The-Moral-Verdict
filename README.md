@@ -18,7 +18,7 @@ Copy `.env.example` to `.env.local` and set any secrets privately. Start with `n
 - **Version 2** uses seven distinct models in the order shown in `.env.example`.
 - **Recorded hearing** opens the latest completed live run for the selected version. The verdict screen also links to that specific run. Recordings can be read without OpenRouter credits and are labelled with their mode and date. Complete one live run per version to seed both replays.
 
-Open the courtroom doors or skip directly to the hearing. Read the charge sheet, select a version, and convene the hearing. Expand Live run access to enter the separate application code if required. Scroll to the rulings or the arguments. Validated briefs appear as they arrive and the three separate verdicts appear once the complete protocol is saved. Evidence links open the relevant official facts. Optional run usage shows the reported tokens and cost.
+Open the courtroom doors or skip directly to the hearing. Read the charge sheet, select a version, and convene the hearing. Follow the participants as they prepare briefs and seal rulings. Scroll to the rulings or the arguments. Validated briefs appear as they arrive and the three separate verdicts appear once the complete protocol is saved. Evidence links open the relevant official facts. Optional run usage shows the reported tokens and cost.
 
 ## Vercel
 
@@ -27,7 +27,7 @@ Production courtroom: [the-moral-verdict.vercel.app](https://the-moral-verdict.v
 Use the included Vercel configuration and Node.js 24. Vercel runs `npm run build`, publishes the courtroom assets and serves the hearing and replay API at `/api/run`.
 
 1. Connect **private Vercel Blob storage** via OIDC. Vercel sets `BLOB_STORE_ID` and supplies the runtime identity.
-2. Set `OPENROUTER_API_KEY` as a server environment variable using the instructor's key. Set a separate private `TRIBUNAL_RUN_TOKEN` and use that code in the live courtroom. Configure both in the Vercel dashboard and redeploy after saving the settings.
+2. Set `OPENROUTER_API_KEY` as a server environment variable using the instructor's key. Redeploy after saving. Anyone can start the official hearing within the shared daily limit.
 3. Leave the documented model defaults or set `TRIBUNAL_SINGLE_MODEL` and `TRIBUNAL_MODELS`. The seven-model list must contain seven distinct schema-compatible OpenRouter IDs.
 4. Run one hearing for each mode, then verify both replays. Submit the public repository URL and the verified deployment URL.
 

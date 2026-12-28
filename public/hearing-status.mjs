@@ -1,6 +1,5 @@
 const messages = Object.freeze({
   configuration: 'Live hearings are unavailable until the server is configured. You can still play a saved hearing.',
-  access: 'Enter the run access code to convene a live hearing.',
   credits: 'OpenRouter credits are unavailable. Saved hearings are still available.',
   credentials: 'The server’s OpenRouter credential was rejected.',
   daily_limit: 'Today’s live hearing limit was reached. You can still play a saved hearing.',

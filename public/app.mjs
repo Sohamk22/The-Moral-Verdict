@@ -189,7 +189,6 @@ function handleEvent(event) {
 function end(result, mode) {
   usage(result.budget)
   if (!result.ok) {
-    if (result.stage === 'access') byId('access').open = true
     for (const [id, entry] of cards) {
       if (['sealed', 'waiting', 'processing'].includes(entry.card.dataset.state)) setState(id, 'ended')
     }
@@ -226,7 +225,7 @@ async function start(replay) {
       if (linked.get('mode') === mode && linked.has('replay')) params.set('id', linked.get('replay'))
       result = await fetch('/api/run?' + params).then(response => response.json())
     } else {
-      result = await streamHearing({ mode, charge: CASE, token: byId('token').value, onEvent: handleEvent })
+      result = await streamHearing({ mode, charge: CASE, onEvent: handleEvent })
     }
     end(result, mode)
   } catch {

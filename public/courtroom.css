@@ -63,9 +63,6 @@ legend { font-weight: 700; margin-bottom: .65rem; }
 .versions strong { color: #fff3e0; display: block; font: 700 1.4rem/1.1 var(--serif); margin-bottom: .25rem; }
 .versions input { accent-color: var(--gold); }
 .versions span { font-size: .82rem; }
-.access { border-color: #ffffff29; margin-bottom: .65rem; font-size: .85rem; }
-.access label { display: block; }
-#token { width: 100%; max-width: 22rem; color: var(--ink); border: 1px solid var(--line); background: #f5e8d6; padding: .4rem .55rem; border-radius: 3px; margin-bottom: .75rem; }
 #status { margin: 1rem 0 0; color: #edcfaa; min-height: 1.4em; font-size: .87rem; }
 .section-intro { max-width: 55ch; margin-bottom: 2.1rem; }
 .bench { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.8rem,2vw,1.55rem); align-items: start; }

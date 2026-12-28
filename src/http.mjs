@@ -1,4 +1,4 @@
-import { randomUUID, timingSafeEqual } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { CASE } from '../public/case.mjs'
 import { PROFILES } from './profiles.mjs'
@@ -29,13 +29,6 @@ async function readBody(req) {
     chunks.push(buffer)
   }
   return Buffer.concat(chunks)
-}
-
-function matchesToken(expected, supplied) {
-  if (typeof supplied !== 'string') return false
-  const expectedBytes = Buffer.from(expected)
-  const suppliedBytes = Buffer.from(supplied)
-  return expectedBytes.length === suppliedBytes.length && timingSafeEqual(expectedBytes, suppliedBytes)
 }
 
 const modes = ['single', 'multi']
@@ -77,13 +70,7 @@ export async function handleRun(req, res, { env = process.env, fetchImpl, store 
     return send(400, { ok: false, stage: 'charge' })
   }
 
-  const token = env.TRIBUNAL_RUN_TOKEN
-  if (!env.OPENROUTER_API_KEY || (env.VERCEL && !token)) {
-    return send(503, { ok: false, stage: 'configuration' })
-  }
-  if (token && !matchesToken(token, req.headers['x-tribunal-token'])) {
-    return send(403, { ok: false, stage: 'access' })
-  }
+  if (!env.OPENROUTER_API_KEY?.trim()) return send(503, { ok: false, stage: 'configuration' })
 
   let models, limits
   try {
@@ -121,7 +108,7 @@ export async function handleRun(req, res, { env = process.env, fetchImpl, store 
   emit({ type: 'start', id: record.id, mode, models, source: record.source })
   const signal = AbortSignal.timeout(deadlineMs)
   const budget = createBudget(limits.dollars, signal, emit)
-  const provider = createProvider(env.OPENROUTER_API_KEY, fetchImpl, budget)
+  const provider = createProvider(env.OPENROUTER_API_KEY.trim(), fetchImpl, budget)
   let result
   try {
     result = await runPanel({

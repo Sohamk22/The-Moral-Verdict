@@ -1,10 +1,9 @@
-export async function streamHearing({ mode, charge, token, onEvent, fetchImpl = fetch }) {
+export async function streamHearing({ mode, charge, onEvent, fetchImpl = fetch }) {
   const response = await fetchImpl('/api/run', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Accept': 'application/x-ndjson',
-      ...token && { 'x-tribunal-token': token }
+      'Accept': 'application/x-ndjson'
     },
     body: JSON.stringify({ mode, charge })
   });
