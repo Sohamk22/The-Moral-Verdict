@@ -2,11 +2,11 @@ export function modelPlan(mode, env = process.env) {
   const models = {
     jon: 'openai/gpt-4.1-mini',
     tyrion: 'google/gemini-3.1-flash-lite',
-    daenerys: 'mistralai/mistral-5-flash',
-    'grey-worm': 'qwen/qwen3.8-flash',
-    duty: 'deepseek/deepseek-v4-flash',
-    harm: 'z-ai/glm-5.3-flash',
-    power: 'nvidia/nemotron-3.5-lightning',
+    daenerys: 'mistralai/mistral-large-2512',
+    'grey-worm': 'qwen/qwen3-235b-a22b-2507',
+    duty: 'deepseek/deepseek-chat',
+    harm: 'meta-llama/llama-4-maverick',
+    power: 'openai/gpt-4o-mini',
   };
 
   if (!['single', 'multi'].includes(mode)) throw new Error('Invalid mode')
