@@ -19,3 +19,12 @@ export function failureMessage(result) {
   const issue = result.budget?.calls?.find(call => Object.hasOwn(messages, call.issue))?.issue
   return messages[issue] ?? 'The hearing ended without a complete panel. Any validated briefs are still below.'
 }
+
+export function progressText(stage, states) {
+  const completed = states.filter(state => state === 'complete' || state === 'sealed').length
+  const total = states.length
+  const failed = states.filter(state => state === 'failed').length
+  const label = stage === 'advocate' ? 'Preparing briefs' : 'Deliberating'
+  const message = `${label} · ${completed} of ${total} ${stage === 'advocate' ? 'ready' : 'sealed'}`
+  return failed > 0 ? `${message} · ${failed} unavailable` : message
+}

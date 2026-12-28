@@ -4,7 +4,7 @@ export function modelPlan(mode, env = process.env) {
     tyrion: 'google/gemini-3.1-flash-lite',
     daenerys: 'mistralai/mistral-large-2512',
     'grey-worm': 'qwen/qwen3-235b-a22b-2507',
-    duty: 'deepseek/deepseek-chat',
+    duty: 'openai/gpt-4.1-nano',
     harm: 'meta-llama/llama-4-maverick',
     power: 'openai/gpt-4o-mini',
   };

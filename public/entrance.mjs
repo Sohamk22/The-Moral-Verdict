@@ -12,20 +12,27 @@ export function mountEntrance(hero) {
   label.textContent = 'Enter the Tribunal'
   skip.textContent = 'Skip the entrance'
   skip.href = '#hearing'
-  let timer
+  let timer, initialScroll
 
   function finish() {
     clearTimeout(timer)
+    const follow = hero.dataset.entrance === 'opening' && !location.hash
+      && Math.abs(window.scrollY - initialScroll) < 12
     hero.dataset.entrance = 'open'
     label.textContent = 'Go to the hearing'
     skip.textContent = 'Read the charge'
     skip.href = '#charge'
+    if (follow) {
+      location.hash = 'hearing'
+      document.getElementById('hearing').focus({ preventScroll: true })
+    }
   }
 
   action.addEventListener('click', event => {
     if (!plainClick(event) || hero.dataset.entrance === 'open') return
     event.preventDefault()
     if (hero.dataset.entrance === 'opening') return
+    initialScroll = window.scrollY
     hero.dataset.entrance = 'opening'
     timer = setTimeout(finish, 1750)
   })

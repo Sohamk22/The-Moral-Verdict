@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { CASE } from '../public/case.mjs'
 import { createProvider } from '../src/provider.mjs'
 
 const messages = [{ role: 'user', content: 'Transport fixture only.' }]
@@ -17,6 +18,8 @@ test('sends bounded strict JSON requests to OpenRouter and reads actual usage', 
     assert.equal(body.provider.allow_fallbacks, false)
     assert.equal(body.response_format.json_schema.strict, true)
     assert.equal(body.response_format.json_schema.schema.additionalProperties, false)
+    const reason = body.response_format.json_schema.schema.properties.reasons.items
+    assert.deepEqual(reason.properties.factIds.items.enum, CASE.facts.map(fact => fact.id))
     assert.equal(body.tools, undefined)
     return Response.json({
       model: 'fixture/actual',

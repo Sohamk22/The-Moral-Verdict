@@ -53,11 +53,10 @@
         </div>
       </div>
     </section>
-    <section class="chapter chamber" id="hearing" aria-labelledby="hearing-title">
+    <section class="chapter chamber" id="hearing" tabindex="-1" aria-labelledby="hearing-title">
       <div class="shell hearing-layout">
-        <div><p class="eyebrow">CONVENE THE PANEL</p><h2 id="hearing-title">Start a hearing</h2>
-          <p class="lead">Four advocates argue independently. Then three judges rule separately after reading all four briefs.</p>
-          <a href="#rulings" class="quiet-link">Go to the rulings ↓</a>
+        <div><p class="eyebrow">THE HEARING</p><h2 id="hearing-title">Take your seat</h2>
+          <p class="lead">Four advocates make their case. Three judges read every brief and rule independently.</p>
         </div>
         <form id="run-form">
           <fieldset id="versions">
@@ -67,14 +66,25 @@
               <label><input type="radio" name="mode" value="multi"><span><strong>Version 2</strong>Seven distinct models</span></label>
             </div>
           </fieldset>
-          <div class="run-actions"><button class="button gold" id="run-button" type="submit">Convene the hearing</button><button class="text-button" type="button" id="replay">Play a recorded hearing</button></div>
-          <p id="status" role="status" aria-live="polite">The panel is ready to convene.</p>
+          <div class="run-actions"><button class="button gold" id="run-button" type="submit">Start the hearing</button><button class="text-button" type="button" id="replay">View recording</button></div>
         </form>
+      </div>
+      <div class="shell proceedings" id="proceedings">
+        <div class="progress-line">
+          <p id="status" role="status" aria-live="polite">The panel is ready to convene.</p>
+          <span id="elapsed" hidden></span>
+        </div>
+        <div class="seats">
+          <div id="advocate-seats" role="group" aria-label="Advocates"></div>
+          <div id="judge-seats" role="group" aria-label="Judges"></div>
+        </div>
+        <div id="positions"></div>
+        <a href="#rulings" class="quiet-link" id="see-rulings" hidden>Read the three rulings ↓</a>
       </div>
     </section>
     <section class="chapter paper" id="rulings" aria-labelledby="rulings-title">
       <div class="shell">
-        <p class="eyebrow">THE BENCH</p><h2 id="rulings-title">The rulings</h2>
+        <p class="eyebrow" id="bench-source">THE BENCH</p><h2 id="rulings-title">The rulings</h2>
         <p class="lead section-intro">Each judge rules alone. The final judgment is yours.</p>
         <div id="judge-cards" class="bench"></div>
         <a class="chapter-link" href="#arguments">Read the arguments ↓</a>

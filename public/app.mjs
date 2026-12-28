@@ -1,7 +1,7 @@
 import { CASE } from './case.mjs'
 import { mountEntrance } from './entrance.mjs'
 import { streamHearing } from './hearing-stream.mjs'
-import { failureMessage } from './hearing-status.mjs'
+import { failureMessage, progressText } from './hearing-status.mjs'
 
 const byId = id => document.getElementById(id)
 const make = (tag, content, className) => {
@@ -70,7 +70,15 @@ function mountCards() {
     output.hidden = true
     card.append(header, state, output)
     byId(role.group ?? 'judge-cards').append(card)
-    cards.set(role.id, { card, state, output, role })
+    const seat = make('a', undefined, 'seat')
+    seat.href = '#' + card.id
+    const shortName = role.stage === 'judge' ? role.lens.split(' · ')[0] : role.name.split(' ')[0]
+    const caption = make('small')
+    const face = image.cloneNode()
+    face.className = 'face'
+    seat.append(face, make('strong', role.id === 'grey-worm' ? 'Grey Worm' : shortName), caption)
+    byId(role.stage + '-seats').append(seat)
+    cards.set(role.id, { card, state, output, role, seat, caption })
   }
 }
 
@@ -83,7 +91,14 @@ function setState(id, state) {
   const entry = cards.get(id)
   if (!entry) return
   entry.state.textContent = stateLabels[state]
-  entry.card.dataset.state = state
+  entry.card.dataset.state = entry.seat.dataset.state = state
+  const judge = entry.role.stage === 'judge'
+  const labels = {
+    waiting: judge ? 'Judge' : entry.role.group === 'defense' ? 'Defense' : 'Prosecution',
+    processing: judge ? 'Deliberating' : 'Writing',
+    sealed: 'Sealed', complete: judge ? 'Ruled' : 'Filed', failed: 'Failed', ended: 'Stopped'
+  }
+  entry.caption.textContent = labels[state]
 }
 
 function claims(items) {
@@ -163,6 +178,9 @@ function usage(budget) {
 
 function reset() {
   displayed.clear()
+  byId('positions').replaceChildren()
+  byId('bench-source').textContent = 'THE BENCH'
+  byId('see-rulings').hidden = true
   mock = false
   for (const [id, entry] of cards) {
     setState(id, 'waiting')
@@ -179,10 +197,23 @@ function notice(message) {
 
 function handleEvent(event) {
   if (event.type === 'start') mock = event.source === 'mock'
-  if (event.type === 'stage') notice(event.stage === 'judge' ? 'The judges are reading the four validated briefs.' : 'The advocates are preparing their briefs independently.')
   if (event.type === 'role') {
-    setState(event.roleId, event.status === 'complete' && event.stage === 'judge' ? 'sealed' : event.status)
-    if (event.stage === 'advocate' && event.brief) renderRole(event.brief, 'advocate')
+    const sealed = event.status === 'complete' && event.stage === 'judge'
+    setState(event.roleId, sealed ? 'sealed' : event.status)
+    if (event.stage === 'advocate' && event.brief) {
+      renderRole(event.brief, 'advocate')
+      const entry = cards.get(event.roleId)
+      const link = make('a', undefined, 'position')
+      link.href = '#' + entry.card.id
+      link.append(make('strong', entry.role.name), make('span', event.brief.position))
+      link.addEventListener('click', () => { entry.output.querySelector('details').open = true })
+      byId('positions').append(link)
+    }
+  }
+  if (event.type === 'stage' || event.type === 'role') {
+    const states = roles.filter(role => role.stage === event.stage)
+      .map(role => cards.get(role.id).card.dataset.state)
+    notice(progressText(event.stage, states))
   }
 }
 
@@ -201,6 +232,13 @@ function end(result, mode) {
   const date = result.recordedAt && new Date(result.recordedAt)
   const version = mode === 'single' ? 'Version 1' : 'Version 2'
   notice(date ? version + ' · Recorded ' + date.toLocaleString() : version + ' · The three independent rulings are ready below.')
+  const source = date ? 'Recorded ' + date.toLocaleString() : mock ? 'Local verification fixture' : 'Live hearing'
+  byId('bench-source').textContent = version + ' · ' + source
+  byId('see-rulings').hidden = false
+  const panel = byId('proceedings').getBoundingClientRect()
+  if (date || (panel.top > -100 && panel.top < innerHeight && panel.bottom > 0)) {
+    byId('rulings').scrollIntoView()
+  }
   if (result.source === 'live' && result.id) {
     const link = byId('recording-link')
     link.href = '?' + new URLSearchParams({ mode, replay: result.id }) + '#hearing'
@@ -217,6 +255,15 @@ async function start(replay) {
   busy = true
   byId('versions').disabled = byId('run-button').disabled = byId('replay').disabled = true
   reset()
+  const started = Date.now()
+  const elapsed = byId('elapsed')
+  elapsed.hidden = replay
+  elapsed.textContent = '0s'
+  const timer = !replay && setInterval(() => {
+    elapsed.textContent = Math.floor((Date.now() - started) / 1000) + 's'
+  }, 1000)
+  byId('run-button').textContent = replay ? 'Loading recording…' : 'Hearing in progress…'
+  if (!replay) byId('proceedings').scrollIntoView({ block: 'center' })
   notice(replay ? 'Looking for a completed hearing…' : 'Opening the hearing…')
   try {
     let result
@@ -231,6 +278,9 @@ async function start(replay) {
   } catch {
     end({ ok: false, stage: 'connection' }, mode)
   } finally {
+    clearInterval(timer)
+    elapsed.hidden = true
+    byId('run-button').textContent = 'Start the hearing'
     busy = false
     byId('versions').disabled = byId('run-button').disabled = byId('replay').disabled = false
   }
@@ -239,6 +289,7 @@ async function start(replay) {
 mountEntrance(byId('entrance'))
 mountCards()
 reset()
+if (linked.has('replay')) start(true)
 if (location.hash.startsWith('#fact-')) byId('charge-details').open = true
 byId('run-form').addEventListener('submit', event => { event.preventDefault(); start(false) })
 byId('replay').addEventListener('click', () => start(true))

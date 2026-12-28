@@ -54,7 +54,7 @@ summary { font-weight: 600; padding: .9rem 0; }
 .facts li:target { background: #f1dfbd; outline: 4px solid #f1dfbd; }
 .chamber { background: var(--night); color: #f7e9d7; }
 .chamber .lead { color: #e2cdb7; }
-.chamber form { background: var(--dusk); padding: clamp(1rem, 3.8vw, 2.55rem); border: 1px solid #ffffff21; border-top: 2px solid #bb8b61; }
+.chamber form { background: var(--dusk); padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid #ffffff21; border-top: 2px solid #bb8b61; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { font-weight: 700; margin-bottom: .65rem; }
 .versions { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-bottom: .9rem; }
@@ -63,7 +63,75 @@ legend { font-weight: 700; margin-bottom: .65rem; }
 .versions strong { color: #fff3e0; display: block; font: 700 1.4rem/1.1 var(--serif); margin-bottom: .25rem; }
 .versions input { accent-color: var(--gold); }
 .versions span { font-size: .82rem; }
-#status { margin: 1rem 0 0; color: #edcfaa; min-height: 1.4em; font-size: .87rem; }
+#hearing { padding-block: clamp(2rem, 4vw, 4rem); }
+#hearing:focus { outline: none; }
+.hearing-layout { align-items: center; }
+.hearing-layout .lead { margin: 0; max-width: 31ch; }
+.proceedings { margin-top: 2rem; }
+.progress-line {
+  border-block: 1px solid #e0ba8040;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .8rem 0;
+  color: #edcfaa;
+  font-size: .9rem;
+}
+#status { margin: 0; }
+#elapsed { font-variant-numeric: tabular-nums; }
+.seats { display: grid; grid-template-columns: 4fr 3fr; margin: 1.65rem auto; }
+.seats > div { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+#judge-seats { grid-template-columns: repeat(3, minmax(0,1fr)); border-left: 1px solid #e0ba8040; }
+.seat { display: grid; justify-items: center; color: inherit; text-decoration: none; }
+.seat strong { font: 700 clamp(1rem,1.65vw,1.38rem)/1.2 var(--serif); margin-top: .65rem; }
+.seat small { color: #d7bda5; font-size: .75rem; }
+.face {
+  width: clamp(4.4rem, 7.2vw, 6.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 50%;
+  border: 2px solid #a68362;
+  background: var(--dusk);
+  transition: border-color .25s, box-shadow .35s, filter .3s;
+}
+.seat[data-state="waiting"] .face { filter: saturate(.55) brightness(.8); }
+.seat[data-state="processing"] .face { animation: lamplight 1.25s alternate infinite; }
+.seat:is([data-state="complete"],[data-state="sealed"]) .face, .seat:hover .face {
+  border-color: #f5d796;
+  box-shadow: 0 0 0 3px #332425, 0 0 0 4px #c49757, 0 0 22px #e0ba8040;
+}
+.seat[data-state="failed"] .face { border-color: #e28b84; }
+.seat[data-state="failed"] small { color: #f6aaa2; }
+@keyframes lamplight {
+  from { border-color: #a27b57; }
+  to { border-color: #ffe3af; box-shadow: 0 0 22px #e0ba8088; }
+}
+.position {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 1rem;
+  border-top: 1px solid #e0ba803b;
+  padding: .95rem 0;
+  text-decoration: none;
+  animation: appear .35s ease-out;
+  font: 600 1.23rem/1.35 var(--serif);
+}
+.position strong { color: var(--gold); }
+.position:hover strong, .seat:hover strong { text-decoration: underline; }
+#see-rulings { display: inline-block; margin-top: 1rem; color: var(--gold); }
+@media (max-width: 760px) {
+  .seats { grid-template-columns: 1fr; gap: 1.2rem; }
+  #judge-seats { width: 75%; margin: auto; border: 0; }
+  .face { width: min(16vw, 5rem); }
+  .seat small { font-size: .66rem; }
+  .position { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face { transition: none; }
+}
 .section-intro { max-width: 55ch; margin-bottom: 2.1rem; }
 .bench { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.8rem,2vw,1.55rem); align-items: start; }
 .panel-card { background: #fffbf4; border: 1px solid var(--line); min-width: 0; }

@@ -1,3 +1,4 @@
+import { CASE } from '../public/case.mjs'
 import { HearingError, MAX_COMPLETION_TOKENS, MAX_REQUEST_BYTES, PRICE_CEILINGS } from './budget.mjs'
 
 const endpoint = 'https://openrouter.ai/api/v1/chat/completions'
@@ -7,7 +8,8 @@ function object(properties) {
   return { type: 'object', properties, required: Object.keys(properties), additionalProperties: false }
 }
 
-const claim = object({ text, factIds: { type: 'array', items: text } })
+const factId = { type: 'string', enum: CASE.facts.map(fact => fact.id) }
+const claim = object({ text, factIds: { type: 'array', items: factId } })
 const claims = { type: 'array', items: claim }
 const common = { objection: text, response: text, doubt: text }
 const schemas = {
