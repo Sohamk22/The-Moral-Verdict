@@ -81,3 +81,8 @@
 - The first OpenCode response supplied only a call site and tried to import the file from itself. It was excluded. The next turn is limited to a pure enhancement for the committed hero markup.
 - The second OpenCode draft supplied an entrance controller. During review I corrected its link binding, direct-link bypass and skip behavior. The local server serves the controller and original artwork.
 - The build and all 14 automated tests passed. In the local browser, the entrance started closed, opened on activation, led to the hearing, and rendered three independent V1 verdicts using the labelled mock fixture. Direct hearing links and the skip link bypassed the reveal. No paid API calls were made.
+
+## Direct public hearings
+
+- The project owner requested one-click hearings. The existing server required an extra access code even with the configured OpenRouter key. The reference uses one start action and visible participant progress.
+- Plan to remove the second credential across browser and API, keep the official case and quota checks, and show seven live participant states with incoming arguments and independent sealed judgments. Use OpenCode for the progress logic, then verify both modes, failure states, replays and deployment.
