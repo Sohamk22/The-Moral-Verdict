@@ -2,6 +2,11 @@
 
 An interactive Tribunal for TRB-JS-001, the course's official Jon Snow case. Four advocates prepare independent briefs and three judges hear all four briefs. Each judge rules independently through the Kant, Mill or Arendt framework. The three verdict scrolls remain separate.
 
+[Start a live hearing](https://the-moral-verdict.vercel.app/#hearing) or read a verified recording without using credits. Both recordings contain four independent briefs and three separate rulings.
+
+- [Version 1 recording · one model](https://the-moral-verdict.vercel.app/?mode=single&replay=5e62d6c4-f5ef-4f80-a969-1e4a7e26ffa0#hearing)
+- [Version 2 recording · seven distinct models](https://the-moral-verdict.vercel.app/?mode=multi&replay=9149cc5c-df26-47d6-b19d-fcaa139e582e#hearing)
+
 ## Run locally
 
 Use Node.js 24.
@@ -50,5 +55,5 @@ Defaults allow eight hearing starts per UTC day, 1,200 completion tokens and 24 
 | Independent panels in both model configurations | Automated tests capture the same prompts and charge sheet for V1 and V2. Judges see the four validated briefs and no peer rulings. |
 | Courtroom protocol and explicit failures | Browser checks exercise both modes using labelled mocks. Verdicts are withheld unless every ruling is valid and the completed result is saved. |
 | Source, context and verification history | The root context files, specification, design, genuine incremental commits and linked [audit](AUDIT.md) are included. |
-| Public deployment and live replay | Production UI is deployed. Complete a real hearing per mode once credentials are configured and confirm both saved replays before portal submission. |
+| Public deployment and live replay | Verified both live modes and both linked production recordings. See AUDIT.md for run identifiers and costs. |
 | Course portal | Submit the public GitHub link and production URL on [Projects](https://theagentic.work/projects). The current deadline is 29 December 2026 at 23:55 IST. |
